@@ -129,8 +129,10 @@ Go to **http://localhost:5173**
 
 ## Deployment (optional)
 - Backend: Render / Railway / Azure App Service (set env variables there).
-- Frontend: `npm run build` in `client/`, deploy the `dist` folder to Netlify / Vercel.
-  Set `VITE_API_URL` to your deployed backend URL before building.
+- Frontend: deploy `client/` to Netlify / Vercel (`npm run build`, output directory `dist`).
+  For Vercel, set the project Root Directory to `client`.
+  Set `VITE_API_URL` in the deployment environment to your deployed backend URL plus `/api`;
+  do not use the local `http://localhost:5000/api` value in production.
 
 ## Possible Enhancements
 Payment gateway (Razorpay/Stripe), QR code entry passes, email notifications, live occupancy charts, and multi-floor maps.
