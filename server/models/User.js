@@ -8,6 +8,11 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, minlength: 6 },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     vehicleNumber: { type: String, trim: true, uppercase: true },
+    vehicles: [{
+      label: { type: String, trim: true },
+      vehicleNumber: { type: String, required: true, trim: true, uppercase: true },
+      type: { type: String, enum: ['car', 'bike', 'ev'], default: 'car' },
+    }],
   },
   { timestamps: true }
 );

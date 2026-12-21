@@ -2,10 +2,11 @@ const router = require('express').Router();
 const ParkingSlot = require('../models/ParkingSlot');
 const Booking = require('../models/Booking');
 const { auth } = require('../middleware/auth');
+const crypto = require('crypto');
 
 // Create booking
 router.post('/', auth, async (req, res) => {
-  const { slotId, startTime, endTime, vehicleNumber } = req.body;
+  const { slotId, startTime, endTime, vehicleNumber, paymentMethod } = req.body;
   const start = new Date(startTime);
   const end = new Date(endTime);
 
@@ -33,6 +34,9 @@ router.post('/', auth, async (req, res) => {
     startTime: start,
     endTime: end,
     amount: hours * slot.pricePerHour,
+    paymentStatus: 'paid',
+    paymentMethod: ['UPI', 'Card', 'Cash'].includes(paymentMethod) ? paymentMethod : 'UPI',
+    passCode: `SP-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
   });
   res.status(201).json(booking);
 });
@@ -54,6 +58,7 @@ router.patch('/:id/cancel', auth, async (req, res) => {
   if (booking.status !== 'active') return res.status(400).json({ message: 'Booking is not active' });
 
   booking.status = 'cancelled';
+  booking.paymentStatus = 'refunded';
   await booking.save();
   res.json(booking);
 });

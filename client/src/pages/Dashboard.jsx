@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../api';
 import { useAuth } from '../context/AuthContext.jsx';
+import parkingHero from '../assets/parking-hero.svg';
 
 const inp = 'w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500';
 const toInput = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -13,11 +14,14 @@ export default function Dashboard() {
     start: toInput(now),
     end: toInput(new Date(now.getTime() + 2 * 3600000)),
     type: '',
+    floor: '',
   });
   const [slots, setSlots] = useState([]);
   const [selected, setSelected] = useState(null);
   const [vehicle, setVehicle] = useState(user.vehicleNumber || '');
   const [msg, setMsg] = useState({ type: '', text: '' });
+  const [paymentMethod, setPaymentMethod] = useState('UPI');
+  const [passCode, setPassCode] = useState('');
 
   const search = async () => {
     const { data } = await api.get('/slots', {
@@ -25,13 +29,18 @@ export default function Dashboard() {
         start: new Date(filters.start).toISOString(),
         end: new Date(filters.end).toISOString(),
         type: filters.type || undefined,
+        floor: filters.floor || undefined,
       },
     });
     setSlots(data);
     setSelected(null);
   };
 
-  useEffect(() => { search(); }, []);
+  useEffect(() => {
+    search();
+    const timer = setInterval(search, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
   const hours = Math.max(1, Math.ceil((new Date(filters.end) - new Date(filters.start)) / 3600000));
   const freeCount = slots.filter((s) => s.isFree).length;
@@ -43,8 +52,10 @@ export default function Dashboard() {
         startTime: new Date(filters.start).toISOString(),
         endTime: new Date(filters.end).toISOString(),
         vehicleNumber: vehicle,
+        paymentMethod,
       });
       setMsg({ type: 'ok', text: `Slot ${selected.slotNumber} booked! Amount ₹${data.amount}` });
+      setPassCode(data.passCode);
       search();
     } catch (err) {
       setMsg({ type: 'err', text: err.response?.data?.message || 'Booking failed' });
@@ -53,11 +64,29 @@ export default function Dashboard() {
 
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-6 space-y-6">
-      <div className="bg-white rounded-2xl shadow p-5 grid gap-4 md:grid-cols-5 items-end">
+      <section className="relative overflow-hidden rounded-3xl bg-slate-900 shadow-xl min-h-[250px]">
+        <img src={parkingHero} alt="Smart parking illustration" className="absolute inset-0 h-full w-full object-cover opacity-75" />
+        <div className="relative p-6 md:p-9 max-w-xl text-white">
+          <span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">LIVE PARKING AVAILABILITY</span>
+          <h1 className="mt-4 text-3xl md:text-4xl font-bold">Park smarter. Arrive faster.</h1>
+          <p className="mt-3 text-sm md:text-base text-blue-50">Find an available slot, choose your vehicle and confirm in just a few taps.</p>
+        </div>
+      </section>
+
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow p-5 grid gap-4 md:grid-cols-4 items-end">
         <label className="text-sm font-medium text-slate-600">
           From
           <input type="datetime-local" className={inp} value={filters.start}
             onChange={(e) => setFilters({ ...filters, start: e.target.value })} />
+        </label>
+        <label className="text-sm font-medium text-slate-600">
+          Floor
+          <select className={inp} value={filters.floor} onChange={(e) => setFilters({ ...filters, floor: e.target.value })}>
+            <option value="">All floors</option>
+            <option value="G">Ground</option>
+            <option value="B1">Basement 1</option>
+            <option value="B2">Basement 2</option>
+          </select>
         </label>
         <label className="text-sm font-medium text-slate-600">
           To
@@ -73,7 +102,7 @@ export default function Dashboard() {
             <option value="ev">EV Charging</option>
           </select>
         </label>
-        <button onClick={search} className="md:col-span-2 py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:opacity-90">
+        <button onClick={search} className="py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:opacity-90 md:col-start-4">
           Search Slots
         </button>
       </div>
@@ -128,9 +157,20 @@ export default function Dashboard() {
                 <p className="text-lg font-bold text-indigo-700">Total: ₹{hours * selected.pricePerHour}</p>
               </div>
               <input className={inp} placeholder="Vehicle number" value={vehicle} onChange={(e) => setVehicle(e.target.value)} />
+              <select className={inp} value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+                <option value="Cash">Pay at gate</option>
+              </select>
               <button onClick={book} className="w-full py-2.5 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">
                 Confirm Booking
               </button>
+              {passCode && (
+                <div className="rounded-lg border border-dashed border-indigo-400 p-3 text-center">
+                  <p className="text-xs text-slate-500">Entry pass</p>
+                  <p className="font-mono font-bold text-indigo-700">{passCode}</p>
+                </div>
+              )}
             </>
           ) : (
             <p className="text-sm text-slate-500">Select a green slot to book.</p>

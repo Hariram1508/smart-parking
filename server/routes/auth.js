@@ -22,4 +22,20 @@ router.post('/login', async (req, res) => {
 
 router.get('/me', auth, (req, res) => res.json(req.user));
 
+router.patch('/vehicles', auth, async (req, res) => {
+  const vehicles = Array.isArray(req.body.vehicles) ? req.body.vehicles
+    .filter((v) => v.vehicleNumber)
+    .slice(0, 10)
+    .map((v) => ({
+      label: (v.label || 'My vehicle').trim(),
+      vehicleNumber: v.vehicleNumber.trim().toUpperCase(),
+      type: ['car', 'bike', 'ev'].includes(v.type) ? v.type : 'car',
+    })) : [];
+
+  req.user.vehicles = vehicles;
+  req.user.vehicleNumber = vehicles[0]?.vehicleNumber || '';
+  await req.user.save();
+  res.json(req.user);
+});
+
 module.exports = router;

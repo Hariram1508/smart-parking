@@ -5,6 +5,8 @@ import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import MyBookings from './pages/MyBookings.jsx';
 import Admin from './pages/Admin.jsx';
+import Profile from './pages/Profile.jsx';
+import { useEffect, useState } from 'react';
 
 function Guard({ children, adminOnly = false }) {
   const { user, loading } = useAuth();
@@ -16,14 +18,20 @@ function Guard({ children, adminOnly = false }) {
 
 export default function App() {
   const { user } = useAuth();
+  const [dark, setDark] = useState(() => localStorage.getItem('theme') === 'dark');
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }, [dark]);
   return (
-    <div className="min-h-screen">
-      {user && <Navbar />}
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
+      {user && <Navbar dark={dark} setDark={setDark} />}
       <Routes>
         <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
         <Route path="/" element={<Guard><Dashboard /></Guard>} />
         <Route path="/my-bookings" element={<Guard><MyBookings /></Guard>} />
         <Route path="/admin" element={<Guard adminOnly><Admin /></Guard>} />
+        <Route path="/profile" element={<Guard><Profile /></Guard>} />
       </Routes>
     </div>
   );

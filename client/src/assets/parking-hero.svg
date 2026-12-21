@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="430" rx="28" fill="url(#sky)"/>
+  <circle cx="610" cy="85" r="44" fill="#bfdbfe" opacity=".7"/>
+  <path d="M0 250L760 210V430H0Z" fill="url(#ground)"/>
+  <path d="M0 270L760 230" stroke="#94a3b8" stroke-width="5" stroke-dasharray="18 14"/>
+  <g fill="#0f172a" opacity=".9">
+    <rect x="62" y="70" width="110" height="180" rx="8"/>
+    <rect x="188" y="110" width="130" height="140" rx="8"/>
+    <rect x="338" y="42" width="150" height="208" rx="8"/>
+  </g>
+  <g fill="#fde68a" opacity=".9">
+    <rect x="78" y="88" width="20" height="28" rx="3"/><rect x="116" y="88" width="20" height="28" rx="3"/>
+    <rect x="78" y="132" width="20" height="28" rx="3"/><rect x="116" y="132" width="20" height="28" rx="3"/>
+    <rect x="206" y="128" width="24" height="30" rx="3"/><rect x="250" y="128" width="24" height="30" rx="3"/>
+    <rect x="360" y="66" width="26" height="32" rx="3"/><rect x="418" y="66" width="26" height="32" rx="3"/>
+  </g>
+  <g transform="translate(205 265)">
+    <rect x="0" y="35" width="250" height="75" rx="28" fill="#f8fafc"/>
+    <path d="M55 35l30-55h105l35 55Z" fill="#e2e8f0"/>
+    <path d="M95 18l16-26h68l22 26Z" fill="#334155"/>
+    <rect x="18" y="52" width="34" height="16" rx="8" fill="#fde047"/>
+    <rect x="198" y="52" width="34" height="16" rx="8" fill="#fb7185"/>
+    <circle cx="55" cy="112" r="24" fill="#0f172a"/><circle cx="195" cy="112" r="24" fill="#0f172a"/>
+    <circle cx="55" cy="112" r="10" fill="#94a3b8"/><circle cx="195" cy="112" r="10" fill="#94a3b8"/>
+  </g>
+  <g transform="translate(520 280)">
+    <rect x="0" y="30" width="170" height="58" rx="22" fill="#10b981"/>
+    <path d="M32 30l22-38h78l23 38Z" fill="#d1fae5"/>
+    <circle cx="38" cy="88" r="18" fill="#0f172a"/><circle cx="132" cy="88" r="18" fill="#0f172a"/>
+  </g>
+  <rect x="585" y="180" width="92" height="135" rx="10" fill="#f8fafc"/>
+  <rect x="598" y="193" width="66" height="42" rx="6" fill="#2563eb"/>
+  <text x="631" y="224" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="24">P</text>
+</svg>

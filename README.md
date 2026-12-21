@@ -9,6 +9,10 @@ Full-stack parking management app built with **React + Tailwind CSS** (frontend)
 - Book a slot; price auto-calculated (rate × hours)
 - View and cancel your bookings
 - Admin dashboard: stats, add/delete slots, put slots under maintenance, view all bookings
+- Floor and vehicle-type filtering with 30-second live availability refresh
+- Booking duration estimates, payment method selection, entry pass codes and refunds
+- Saved vehicle profiles and dark mode
+- Admin analytics for cancellations and vehicle-type demand
 
 ## Tech Stack
 | Layer    | Tech |

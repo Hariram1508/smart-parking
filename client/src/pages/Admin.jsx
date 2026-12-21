@@ -7,17 +7,20 @@ export default function Admin() {
   const [stats, setStats] = useState({});
   const [slots, setSlots] = useState([]);
   const [bookings, setBookings] = useState([]);
+  const [analytics, setAnalytics] = useState({ daily: [], byType: [], cancellations: 0 });
   const [form, setForm] = useState({ slotNumber: '', floor: 'G', type: 'car', pricePerHour: 40 });
 
   const load = async () => {
-    const [s, sl, b] = await Promise.all([
+    const [s, sl, b, a] = await Promise.all([
       api.get('/admin/stats'),
       api.get('/slots'),
       api.get('/admin/bookings'),
+      api.get('/admin/analytics'),
     ]);
     setStats(s.data);
     setSlots(sl.data);
     setBookings(b.data);
+    setAnalytics(a.data);
   };
 
   useEffect(() => { load(); }, []);
@@ -65,6 +68,11 @@ export default function Admin() {
           <h3 className="font-bold text-slate-800">Add Parking Slot</h3>
           <input className={inp} placeholder="Slot number (e.g. B01)" value={form.slotNumber}
             onChange={(e) => setForm({ ...form, slotNumber: e.target.value })} required />
+          <select className={inp} value={form.floor} onChange={(e) => setForm({ ...form, floor: e.target.value })}>
+            <option value="G">Ground floor</option>
+            <option value="B1">Basement 1</option>
+            <option value="B2">Basement 2</option>
+          </select>
           <select className={inp} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
             <option value="car">Car</option>
             <option value="bike">Bike</option>
@@ -91,6 +99,23 @@ export default function Admin() {
                   <button onClick={() => removeSlot(s)} className="px-2 py-1 text-xs rounded bg-rose-100 text-rose-700 hover:bg-rose-200">Delete</button>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-4">
+        <div className="bg-white rounded-2xl shadow p-5">
+          <p className="text-sm text-slate-500">Cancellations (7 days)</p>
+          <p className="text-3xl font-bold text-rose-600">{analytics.cancellations}</p>
+        </div>
+        <div className="bg-white rounded-2xl shadow p-5 md:col-span-2">
+          <p className="text-sm text-slate-500 mb-3">Bookings by vehicle type</p>
+          <div className="flex gap-3 flex-wrap">
+            {analytics.byType.map((item) => (
+              <span key={item._id} className="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-sm capitalize">
+                {item._id}: {item.count}
+              </span>
             ))}
           </div>
         </div>

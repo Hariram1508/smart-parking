@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import api from '../api';
 import { useAuth } from '../context/AuthContext.jsx';
+import parkingHero from '../assets/parking-hero.svg';
 
 const input =
   'w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500';
@@ -25,8 +26,16 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-4">
-      <form onSubmit={submit} className="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8 space-y-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 p-4">
+      <div className="w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl grid md:grid-cols-2">
+      <div className="hidden md:flex flex-col justify-between bg-slate-900 p-8 text-white">
+        <div>
+          <p className="text-sm font-semibold text-blue-300">SMARTPARK</p>
+          <h2 className="mt-3 text-3xl font-bold">Your parking space, ready before you arrive.</h2>
+        </div>
+        <img src={parkingHero} alt="Parking lot preview" className="mt-8 w-full rounded-2xl border border-white/10" />
+      </div>
+      <form onSubmit={submit} className="w-full rounded-3xl p-8 space-y-4">
         <div className="text-center">
           <div className="text-5xl">🅿️</div>
           <h1 className="text-2xl font-bold text-slate-800 mt-2">Smart Parking</h1>

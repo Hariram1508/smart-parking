@@ -9,6 +9,9 @@ const bookingSchema = new mongoose.Schema(
     endTime: { type: Date, required: true },
     amount: { type: Number, required: true },
     status: { type: String, enum: ['active', 'cancelled', 'completed'], default: 'active' },
+    paymentStatus: { type: String, enum: ['paid', 'refunded', 'unpaid'], default: 'paid' },
+    paymentMethod: { type: String, enum: ['UPI', 'Card', 'Cash'], default: 'UPI' },
+    passCode: { type: String, index: true },
   },
   { timestamps: true }
 );

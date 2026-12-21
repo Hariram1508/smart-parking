@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
-export default function Navbar() {
+export default function Navbar({ dark, setDark }) {
   const { user, logout } = useAuth();
   const linkClass = ({ isActive }) =>
     `px-3 py-2 rounded-lg text-sm font-medium transition ${
@@ -15,7 +15,12 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <NavLink to="/" end className={linkClass}>Find Slot</NavLink>
           <NavLink to="/my-bookings" className={linkClass}>My Bookings</NavLink>
+          <NavLink to="/profile" className={linkClass}>Vehicles</NavLink>
           {user.role === 'admin' && <NavLink to="/admin" className={linkClass}>Admin</NavLink>}
+          <button onClick={() => setDark(!dark)} title="Toggle theme"
+            className="px-2 py-2 rounded-lg bg-white/10 text-white">
+            {dark ? '☀️' : '🌙'}
+          </button>
           <button
             onClick={logout}
             className="ml-2 px-3 py-2 text-sm rounded-lg bg-white text-blue-700 font-semibold hover:bg-blue-50"

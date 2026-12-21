@@ -19,6 +19,28 @@ router.get('/stats', async (req, res) => {
   res.json({ totalSlots, activeBookings, totalUsers, revenue: revenueAgg[0]?.total || 0 });
 });
 
+router.get('/analytics', async (req, res) => {
+  const from = new Date();
+  from.setDate(from.getDate() - 6);
+  from.setHours(0, 0, 0, 0);
+
+  const [daily, byType, cancellations] = await Promise.all([
+    Booking.aggregate([
+      { $match: { createdAt: { $gte: from }, status: { $ne: 'cancelled' } } },
+      { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } }, bookings: { $sum: 1 }, revenue: { $sum: '$amount' } } },
+      { $sort: { _id: 1 } },
+    ]),
+    Booking.aggregate([
+      { $match: { status: { $ne: 'cancelled' } } },
+      { $lookup: { from: 'parkingslots', localField: 'slot', foreignField: '_id', as: 'slotInfo' } },
+      { $unwind: '$slotInfo' },
+      { $group: { _id: '$slotInfo.type', count: { $sum: 1 } } },
+    ]),
+    Booking.countDocuments({ status: 'cancelled', createdAt: { $gte: from } }),
+  ]);
+  res.json({ daily, byType, cancellations });
+});
+
 router.get('/bookings', async (req, res) => {
   const bookings = await Booking.find()
     .populate('user', 'name email')
