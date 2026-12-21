@@ -62,6 +62,7 @@ export default function Login() {
           {isRegister ? 'Already have an account? Login' : 'New here? Create an account'}
         </button>
       </form>
+      </div>
     </div>
   );
 }

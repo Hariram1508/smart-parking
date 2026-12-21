@@ -9,10 +9,10 @@ export default function Navbar({ dark, setDark }) {
     }`;
 
   return (
-    <nav className="bg-gradient-to-r from-blue-700 to-indigo-700 shadow-lg">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <nav className="sticky top-0 z-50 bg-gradient-to-r from-blue-700 to-indigo-700 shadow-lg">
+      <div className="max-w-6xl mx-auto px-4 min-h-16 py-2 flex flex-wrap items-center justify-between gap-2">
         <Link to="/" className="text-white font-bold text-lg">🅿️ SmartPark</Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 md:gap-2 overflow-x-auto">
           <NavLink to="/" end className={linkClass}>Find Slot</NavLink>
           <NavLink to="/my-bookings" className={linkClass}>My Bookings</NavLink>
           <NavLink to="/profile" className={linkClass}>Vehicles</NavLink>

@@ -2,10 +2,14 @@ import { useEffect, useState } from 'react';
 import api from '../api';
 import { useAuth } from '../context/AuthContext.jsx';
 import parkingHero from '../assets/parking-hero.svg';
+import carImage from '../assets/car.svg';
+import bikeImage from '../assets/bike.svg';
+import evImage from '../assets/ev.svg';
 
 const inp = 'w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500';
 const toInput = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-const typeIcon = { car: '🚗', bike: '🏍️', ev: '⚡' };
+const vehicleImages = { car: carImage, bike: bikeImage, ev: evImage };
+const vehicleNames = { car: 'Car', bike: 'Bike', ev: 'EV' };
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -136,8 +140,8 @@ export default function Dashboard() {
               const label = s.status === 'maintenance' ? 'Maintenance' : s.isFree ? 'Free' : 'Booked';
               return (
                 <button key={s._id} disabled={!s.isFree} onClick={() => setSelected(s)}
-                  className={`rounded-xl p-3 text-white text-center shadow transition ${color} ${selected?._id === s._id ? 'ring-4 ring-indigo-300 scale-105' : ''}`}>
-                  <div className="text-xl">{typeIcon[s.type]}</div>
+                  className={`slot-card rounded-xl p-3 text-white text-center shadow transition ${color} ${selected?._id === s._id ? 'ring-4 ring-indigo-300 scale-105' : ''}`}>
+                  <img src={vehicleImages[s.type]} alt={vehicleNames[s.type]} className="mx-auto h-10 w-16 object-contain" />
                   <div className="font-bold">{s.slotNumber}</div>
                   <div className="text-xs opacity-90">{label}</div>
                 </button>
