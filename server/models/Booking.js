@@ -9,9 +9,19 @@ const bookingSchema = new mongoose.Schema(
     endTime: { type: Date, required: true },
     amount: { type: Number, required: true },
     status: { type: String, enum: ['active', 'cancelled', 'completed'], default: 'active' },
-    paymentStatus: { type: String, enum: ['paid', 'refunded', 'unpaid'], default: 'paid' },
-    paymentMethod: { type: String, enum: ['UPI', 'Card', 'Cash'], default: 'UPI' },
+    paymentStatus: { type: String, enum: ['pending', 'paid', 'refunded', 'unpaid'], default: 'pending' },
+    paymentMethod: { type: String, default: 'Razorpay' },
     passCode: { type: String, index: true },
+    paymentOrderId: String,
+    paymentId: String,
+    paymentOrderIds: [String],
+    payments: [{
+      paymentId: { type: String, required: true },
+      amount: { type: Number, required: true },
+    }],
+    checkedInAt: Date,
+    checkedOutAt: Date,
+    reminderSentAt: Date,
   },
   { timestamps: true }
 );
