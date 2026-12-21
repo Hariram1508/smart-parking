@@ -53,7 +53,11 @@ export default function Login() {
           <input className={input} name="vehicleNumber" placeholder="Vehicle number (e.g. TN01AB1234)" value={form.vehicleNumber} onChange={change} />
         )}
 
-        {error && <p className="text-red-600 text-sm">{error}</p>}
+        {error && (
+          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+            {error}
+          </p>
+        )}
 
         <button className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:opacity-90 transition">
           {isRegister ? 'Register' : 'Login'}
